@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2d89ef">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مشتری</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
+body{
+background:#f3f4f6;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:8px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.green{
+background:#16a34a;
+color:white;
+}
+
+.red{
+background:#dc2626;
+color:white;
+}
+
+.blue{
+background:#2563eb;
+color:white;
+}
+
+.order{
+border:1px solid #ddd;
+border-radius:10px;
+padding:10px;
+margin-top:10px;
+}
+
+img{
+width:100%;
+max-height:250px;
+object-fit:cover;
+border-radius:10px;
+margin-top:8px;
+}
+
+.money{
+font-size:20px;
+font-weight:bold;
+color:#16a34a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 id="customerName"></h2>
+
+<div id="customerPhone"></div>
+
+<br>
+
+💰 کیف پول مشتری:
+
+<div id="wallet" class="money">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>➕ ثبت سفارش</h3>
+
+<select id="service">
+
+<option value="15000000">لباس عروس</option>
+
+<option value="4500000">
+لباس مجلسی با کاپ و فنر
+</option>
+
+<option value="1500000">
+لباس مجلسی بدون کاپ و فنر
+</option>
+
+<option value="700000">
+پیراهن مجلسی دخترانه
+</option>
+
+<option value="500000">
+مانتو ساده
+</option>
+
+<option value="700000">
+مانتو مجلسی
+</option>
+
+<option value="1000000">
+مانتو شلوار اداری
+</option>
+
+<option value="400000">
+شومیز ساده
+</option>
+
+<option value="500000">
+شومیز مدل دار
+</option>
+
+<option value="300000">
+سارافون
+</option>
+
+<option value="1300000">
+کت شلوار
+</option>
+
+<option value="150000">
+تعویض زیپ پیراهن
+</option>
+
+<option value="80000">
+کوتاهی شلوار
+</option>
+
+</select>
+
+<input
+id="deposit"
+type="number"
+placeholder="بیعانه">
+
+<input
+id="delivery"
+type="date">
+
+<input
+id="photo"
+type="file"
+accept="image/*">
+
+<button
+class="green"
+onclick="saveOrder()">
+
+ثبت سفارش
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>📋 سفارش ها</h3>
+
+<div id="orders"></div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2d89ef">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خیاطیار</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
+body{
+background:#f3f4f6;
+padding:15px;
+}
+
+.header{
+background:#1f2937;
+color:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.addBtn{
+background:#16a34a;
+color:white;
+}
+
+.openBtn{
+background:#2563eb;
+color:white;
+}
+
+.money{
+font-size:22px;
+font-weight:bold;
+color:#16a34a;
+}
+
+.customer{
+border:1px solid #ddd;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>🧵 خیاطیار</h2>
+<p>مدیریت مشتریان و سفارشات</p>
+</div>
+
+<div class="card">
+<h3>💰 کیف پول کلی</h3>
+<div id="wallet" class="money">0 ریال</div>
+</div>
+
+<div class="card">
+<h3>➕ مشتری جدید</h3>
+
+<input id="name" placeholder="نام مشتری">
+
+<input id="phone" placeholder="شماره تماس">
+
+<button class="addBtn" onclick="addCustomer()">
+ثبت مشتری
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>👥 مشتریان</h3>
+
+<div id="customers"></div>
+
+</div>
+
+<script>
+
+function addCustomer(){
+
+let customers=
+JSON.parse(localStorage.getItem("customers")||"[]");
+
+customers.push({
+
+id:Date.now(),
+
+name:document.getElementById("name").value,
+
+phone:document.getElementById("phone").value,
+
+wallet:0,
+
+orders:[]
+
+});
+
+localStorage.setItem(
+"customers",
+JSON.stringify(customers)
+);
+
+render();
+
+}
+
+function openCustomer(id){
+
+localStorage.setItem(
+"selectedCustomer",
+id
+);
+
+window.location.href=
+"customer.html";
+
+}
+
+function render(){
+
+let wallet=0;
+
+let customers=
+JSON.parse(localStorage.getItem("customers")||"[]");
+
+customers.forEach(c=>{
+
+wallet+=Number(c.wallet||0);
+
+});
+
+document.getElementById("wallet").innerText=
+wallet.toLocaleString()+" ریال";
+
+let html="";
+
+customers.forEach(c=>{
+
+html+=`
+
+<div class="customer">
+
+<b>${c.name}</b><br>
+
+📞 ${c.phone}<br>
+
+💰 ${Number(c.wallet).toLocaleString()} ریال
+
+<button
+class="openBtn"
+onclick="openCustomer(${c.id})">
+ورود به مشتری
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("customers").innerHTML=
+html;
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
